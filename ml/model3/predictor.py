@@ -13,8 +13,11 @@ import pandas as pd
 import joblib
 
 BASE_DIR = Path(__file__).resolve().parent
+# Model 3 stores its serialized estimator and supporting metadata together.
 DEFAULT_MODEL_PATH = BASE_DIR / "models" / "cashflow_forecaster.joblib"
 
+# These constants define the forecast horizon and when history is too short
+# for a learned personalized forecast.
 HORIZON_DAYS = 7
 MIN_HISTORY_DAYS = 28
 LIMITED_HISTORY_DAYS = 90
@@ -23,12 +26,15 @@ REQUIRED_COLUMNS = ["date", "amount", "type"]
 OPTIONAL_COLUMNS = ["user_id", "name", "category", "account", "note"]
 EXPENSE_CATEGORIES = ["Food", "Transport", "Shopping", "Education", "Healthcare", "Bills", "Entertainment", "Other"]
 BASELINES = {
+    # Fallback predictions used when a bundle selects a baseline instead of an ML estimator.
     "Baseline: previous week total": lambda X: X["recent_week_expense"].to_numpy(),
     "Baseline: 28-day average x 7": lambda X: X["rolling_mean_28"].to_numpy() * HORIZON_DAYS,
 }
 
 def load_model_bundle(model_path=None):
     """Load the exact model bundle saved by the included notebook."""
+    # Allow tests or callers to provide an artifact path while defaulting to
+    # the checked-in Model 3 artifact.
     path = Path(model_path) if model_path else DEFAULT_MODEL_PATH
     if not path.exists():
         raise FileNotFoundError(f"Model artifact not found: {path}")
@@ -39,6 +45,8 @@ TYPE_MAP = {
     "income": "Income", "credit": "Income", "cr": "Income", "deposit": "Income", "salary": "Income", "allowance": "Income",
     "transfer": "Transfer", "transfers": "Transfer",
 }
+# Map user/imported category spellings to the canonical categories expected
+# by training and feature generation.
 CATEGORY_MAP = {
     "food": "Food", "food & dining": "Food", "dining": "Food", "groceries": "Food", "restaurant": "Food", "snacks": "Food",
     "transport": "Transport", "transportation": "Transport", "travel": "Transport", "commute": "Transport", "fuel": "Transport",
@@ -55,6 +63,7 @@ CC_REPAYMENT_PATTERN = r"(?:credit|cc)\s*card.*(?:bill|payment|repay)|card\s*(?:
 
 def validate_schema(df):
     """Lower-case column names and make sure the required columns exist."""
+    # Normalize headers first so required-column checks are case-insensitive.
     df = df.copy()
     df.columns = [str(c).strip().lower() for c in df.columns]
     missing = [c for c in REQUIRED_COLUMNS if c not in df.columns]
@@ -69,9 +78,12 @@ def validate_schema(df):
 
 def clean_transactions(raw, verbose=True):
     """Clean raw transactions. Returns (clean_df, report)."""
+    # Each cleaning step updates the report so callers can inspect what was
+    # excluded without changing the model's input contract.
     df = validate_schema(raw)
     report = {"rows_in_file": len(df)}
 
+    # Preserve user boundaries: missing IDs are rejected in multi-user data.
     has_user_id = "user_id" in df.columns
     for col in OPTIONAL_COLUMNS:
         if col not in df.columns:
@@ -94,6 +106,7 @@ def clean_transactions(raw, verbose=True):
         report["rows_with_missing_user_id_removed"] = 0
 
     # 3) dates
+    # Parse dates, discard invalid rows, and normalize to calendar days.
     df["date"] = pd.to_datetime(df["date"], errors="coerce", dayfirst=DAY_FIRST)
     if getattr(df["date"].dt, "tz", None) is not None:
         df["date"] = df["date"].dt.tz_localize(None)
@@ -103,6 +116,8 @@ def clean_transactions(raw, verbose=True):
     df["date"] = df["date"].dt.normalize()
 
     # 4) amounts
+    # Convert common currency text to numbers; remove invalid/zero values and
+    # use positive amounts for consistent forecasting features.
     if not pd.api.types.is_numeric_dtype(df["amount"]):
         df["amount"] = df["amount"].astype(str).str.replace(r"(?i)inr|rs\.?|[₹,\s]", "", regex=True)
     df["amount"] = pd.to_numeric(df["amount"], errors="coerce")
@@ -113,6 +128,7 @@ def clean_transactions(raw, verbose=True):
     df["amount"] = df["amount"].abs()
 
     # 5) type
+    # Normalize transaction types and drop values the model cannot interpret.
     type_clean = df["type"].astype(str).str.strip().str.lower().map(TYPE_MAP)
     unknown_type = type_clean.isna()
     report["rows_with_unknown_type_removed"] = int(unknown_type.sum())
@@ -122,6 +138,7 @@ def clean_transactions(raw, verbose=True):
     df["type"] = type_clean[~unknown_type].astype(str)
 
     # 6) category
+    # Normalize categories; unknown expense categories are grouped as Other.
     raw_cat = df["category"].fillna("").astype(str).str.strip().str.lower()
     mapped_cat = raw_cat.map(CATEGORY_MAP)
     report["rows_with_missing_category_set_to_Other"] = int((raw_cat == "").sum())
@@ -129,6 +146,7 @@ def clean_transactions(raw, verbose=True):
     category_clean = mapped_cat.fillna("Other")
 
     # 7) credit-card bill payments (look at name + raw category text; used ONLY for exclusion)
+    # Exclude repayments to avoid counting both the purchase and later payment.
     name_text = df["name"].fillna("").astype(str)
     text = (name_text + " " + df["category"].fillna("").astype(str)).str.lower()
     is_cc_payment = text.str.contains(CC_REPAYMENT_PATTERN, regex=True) & (df["type"] == "Expense")
@@ -141,6 +159,7 @@ def clean_transactions(raw, verbose=True):
     report["transfers_excluded_from_expenses"] = int((df["type"] == "Transfer").sum())
     report["credit_card_bill_payments_excluded"] = int(is_cc_payment.sum())
 
+    # Stable user/date ordering is required by the downstream time-series steps.
     df = df.sort_values(["user_id", "date"], kind="stable").reset_index(drop=True)
     report["rows_after_cleaning"] = len(df)
 
@@ -152,6 +171,8 @@ def clean_transactions(raw, verbose=True):
 
 def make_daily_table(user_clean, end_date=None):
     """One user's cleaned transactions -> complete daily table (zeros for days with no expense)."""
+    # Construct one chronological daily series for this user; absent expense
+    # days become zero so rolling windows represent calendar time.
     start = user_clean["date"].min()
     end = user_clean["date"].max() if end_date is None else pd.Timestamp(end_date)
     days = pd.date_range(start, end, freq="D")
@@ -170,41 +191,49 @@ def make_daily_table(user_clean, end_date=None):
 def build_features_for_user(daily):
     """Daily table of ONE user -> feature table (one row per forecast date).
     Every value in row t uses only days <= t."""
+    # Every feature below is derived from this one user's daily table.
     f = pd.DataFrame(index=daily.index)
     e = daily["expense"]
 
     # lags: spending k days before the first forecast day (t+1)
+    # These lags refer to days before the seven-day forecast window begins.
     for k in (1, 7, 14, 28):
         f[f"expense_lag_{k}"] = e.shift(k - 1)
 
     # rolling averages / volatility over the last 7, 14, 28 days (including day t)
+    # These provide recent spending level and variability signals to the model.
     for w in (7, 14, 28):
         f[f"rolling_mean_{w}"] = e.rolling(w, min_periods=w).mean()
     f["rolling_std_7"] = e.rolling(7, min_periods=7).std()
     f["rolling_std_28"] = e.rolling(28, min_periods=28).std()
 
     # weekly totals and changes
+    # Compare the latest week with the preceding week and with the longer trend.
     f["recent_week_expense"] = e.rolling(7, min_periods=7).sum()
     f["previous_week_expense"] = f["recent_week_expense"].shift(7)
     f["week_over_week_change"] = f["recent_week_expense"] - f["previous_week_expense"]
     f["trend_7_vs_28"] = f["rolling_mean_7"] - f["rolling_mean_28"]
 
     # the user's own long-run level, using only the past
+    # This expanding average gives context for the user's long-run spending.
     f["user_avg_daily_expense_to_date"] = e.expanding(min_periods=28).mean()
 
     # category-wise recent spending
+    # Category totals let the model account for changes in spending mix.
     for cat in EXPENSE_CATEGORIES:
         c = daily[f"cat_{cat}"]
         f[f"cat_{cat}_sum_7"] = c.rolling(7, min_periods=7).sum()
         f[f"cat_{cat}_sum_28"] = c.rolling(28, min_periods=28).sum()
 
     # income features
+    # Income timing and recent income help contextualize personal cash flow.
     f["income_sum_28"] = daily["income"].rolling(28, min_periods=28).sum()
     day_series = daily.index.to_series()
     last_income_day = day_series.where(daily["income"] > 0).ffill()
     f["days_since_income"] = (day_series - last_income_day).dt.days.fillna(60).clip(upper=60)
 
     # calendar facts about the first forecast day (t+1) - known in advance
+    # These features need no future transaction information.
     first_forecast_day = daily.index + pd.Timedelta(days=1)
     f["day_of_week"] = first_forecast_day.dayofweek
     f["day_of_month"] = first_forecast_day.day
@@ -216,6 +245,8 @@ def build_features_for_user(daily):
 
 def model_predict_from_features(bundle, features_row):
     """Use the bundle's model (or its baseline rule) to predict from a 1-row feature table."""
+    # Some bundles use a named baseline; otherwise select the trained model's
+    # exact feature columns before prediction.
     if bundle["model"] is None:
         value = BASELINES[bundle["baseline_name"]](features_row)[0]
     else:
@@ -225,6 +256,8 @@ def model_predict_from_features(bundle, features_row):
 
 def make_observations(feat, min_amount=200):
     """Plain-language observations. A statement appears ONLY if the numbers support it."""
+    # Explanations use the same computed features as the forecast and require
+    # both meaningful relative and absolute changes to avoid noisy messages.
     obs = []
     recent, prev = feat["recent_week_expense"], feat["previous_week_expense"]
     if prev > 0 and abs(recent - prev) >= min_amount and abs(recent - prev) / prev >= 0.15:
@@ -249,6 +282,8 @@ def make_observations(feat, min_amount=200):
 
 def predict_next_7_days(transactions, user_id, forecast_date=None, bundle=None):
     """Predict one user's total expenses for the 7 days AFTER forecast_date (default: user's last recorded day)."""
+    # Prepare a stable response shape so every early-exit path returns the
+    # same keys with an explanatory status.
     if bundle is None:
         bundle = load_model_bundle()
     horizon = bundle["horizon_days"]
@@ -260,7 +295,8 @@ def predict_next_7_days(transactions, user_id, forecast_date=None, bundle=None):
         "observations": [], "warnings": [],
     }
 
-    # 1) select ONLY this user's transactions
+    # 1) Filter to the requested user before any cleaning or feature generation;
+    # no other user's rows should influence this forecast.
     tx = transactions.copy()
     tx.columns = [str(c).strip().lower() for c in tx.columns]
     if "user_id" in tx.columns:
@@ -272,14 +308,14 @@ def predict_next_7_days(transactions, user_id, forecast_date=None, bundle=None):
         result["message"] = f"No transactions found for user '{user_id}'."
         return result
 
-    # 2) same cleaning as in training
+    # 2) Apply the same transformations used during training.
     try:
         clean_tx, _ = clean_transactions(tx, verbose=False)
     except ValueError as err:
         result["message"] = f"Could not use this user's data: {err}"
         return result
 
-    # 3) only use information available by the forecast date
+    # 3) Remove future records so the forecast cannot leak later transactions.
     fdate = clean_tx["date"].max() if forecast_date is None else pd.Timestamp(forecast_date).normalize()
     clean_tx = clean_tx[clean_tx["date"] <= fdate]
     if clean_tx.empty:
@@ -293,6 +329,7 @@ def predict_next_7_days(transactions, user_id, forecast_date=None, bundle=None):
     start, end = fdate + pd.Timedelta(days=1), fdate + pd.Timedelta(days=horizon)
     result["prediction_period"] = f"{start:%d %b} – {end:%d %b %Y}"
 
+    # Keep the synthetic-training caveat visible in the returned response.
     if bundle["training_data_type"] == "synthetic":
         result["warnings"].append("The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice.")
     spent_days = daily.index[daily["expense"] > 0]
@@ -300,7 +337,7 @@ def predict_next_7_days(transactions, user_id, forecast_date=None, bundle=None):
     if days_quiet > 14:
         result["warnings"].append(f"No expenses were recorded for {days_quiet} days. If you stopped logging, this forecast may be too low.")
 
-    # 4) not enough history -> be honest
+    # 4) Return no ML forecast or a simple baseline when history is too short.
     if n_days < 7:
         result["status"] = "insufficient_data"
         result["message"] = (f"Only {n_days} day(s) of history. At least {bundle['min_history_days']} days are needed "
@@ -313,7 +350,7 @@ def predict_next_7_days(transactions, user_id, forecast_date=None, bundle=None):
                              f"This is just your average daily spending × 7, not a machine-learning forecast.")
         return result
 
-    # 5) features -> prediction
+    # 5) Build the final feature row, then pass it to the saved model/baseline.
     feats = build_features_for_user(daily).iloc[[-1]]
     if feats[bundle["feature_columns"]].isna().any(axis=None):
         result["status"] = "insufficient_data"
@@ -334,7 +371,8 @@ def predict_next_7_days(transactions, user_id, forecast_date=None, bundle=None):
     if n_days < bundle["limited_history_days"]:
         result["warnings"].append(f"Limited history ({n_days} days): the forecast is less reliable than for users with 3+ months of data.")
 
-    # 6) rough month-end expense estimate (NOT a balance forecast)
+    # 6) Extrapolate spending only; this estimate is not an account-balance or
+    # income/cash-on-hand forecast.
     month_to_date = float(daily.loc[fdate.replace(day=1): fdate, "expense"].sum())
     days_left = fdate.days_in_month - fdate.day
     result["month_to_date_expense"] = round(month_to_date)
@@ -346,6 +384,8 @@ def predict_next_7_days(transactions, user_id, forecast_date=None, bundle=None):
 
 def print_forecast_report(r):
     """Print a readable forecast report for terminal/manual testing."""
+    # This helper formats a result for manual inspection; prediction logic
+    # and returned API data are handled above.
     print(f"User {r['user_id']} | status: {r['status']} | {r['message']}")
     if r.get("predicted_expense_next_7_days") is not None:
         print(f"Forecast period: {r['prediction_period']}")

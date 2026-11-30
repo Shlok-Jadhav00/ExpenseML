@@ -9,6 +9,8 @@ import numpy as np
 import pandas as pd
 
 BASE_DIR = Path(__file__).resolve().parent
+# These ordered names are the training contract: feature construction below
+# must provide all 15 columns in exactly this order.
 EXPECTED_FEATURES = [
     "lag_1",
     "lag_2",
@@ -30,9 +32,13 @@ EXPERIMENTAL_MESSAGE = (
     "Experimental forecast: this model was trained on synthetic spending data "
     "and has not been validated on real-world financial data."
 )
+# The model was trained using day numbers in this range; outside it, the
+# forecast is returned with a caveat rather than silently treated as equivalent.
 TRAINING_DAY_NUMBER_MIN = 28
 TRAINING_DAY_NUMBER_MAX = 363
 
+# Load the estimator and its saved feature order together. The check prevents
+# inference from feeding the model columns in a different order than training.
 model = joblib.load(BASE_DIR / "expense_forecasting_model.pkl")
 feature_names = joblib.load(BASE_DIR / "expense_forecasting_features.pkl")
 
@@ -56,6 +62,7 @@ class ForecastFeatures:
 
 def _as_date(value: date | pd.Timestamp) -> date:
     """Normalize supported date-like values to a calendar date."""
+    # Pandas timestamps carry more type information than this API needs.
     if isinstance(value, pd.Timestamp):
         return value.date()
     return value
@@ -70,12 +77,16 @@ def build_forecast_features(
     The feature row is dated one day before the target, matching the notebook's
     shifted target construction.
     """
+    # Features are computed through the day before the target, preventing the
+    # target day's spending from leaking into its own prediction.
     feature_date = prediction_date - timedelta(days=1)
     required_columns = {"date", "daily_expense"}
     if not required_columns.issubset(daily_totals.columns):
         missing = required_columns - set(daily_totals.columns)
         raise ValueError(f"daily_totals is missing columns: {sorted(missing)}")
 
+    # Keep only expected columns, normalize timestamps, and discard any data
+    # after the feature cutoff before making daily features.
     daily = daily_totals[["date", "daily_expense"]].copy()
     daily["date"] = pd.to_datetime(daily["date"]).dt.normalize()
     cutoff = pd.Timestamp(feature_date)
@@ -91,6 +102,8 @@ def build_forecast_features(
             message="No expense history is available before the prediction date.",
         )
 
+    # Combine duplicate dates, sort chronologically, and fill missing calendar
+    # days with zero spending so shifts and rolling windows mean actual days.
     daily = (
         daily.groupby("date", as_index=False)["daily_expense"]
         .sum()
@@ -107,6 +120,7 @@ def build_forecast_features(
 
     elapsed_days = (feature_date - first_date).days
     days_of_history = len(full_dates)
+    # The earliest usable date is dictated by the model's longest 28-day lag.
     if elapsed_days < TRAINING_DAY_NUMBER_MIN:
         return ForecastFeatures(
             values=None,
@@ -121,6 +135,8 @@ def build_forecast_features(
             ),
         )
 
+    # Lags and rolling averages use earlier spending only; shifting the rolling
+    # windows avoids including the feature date's own total.
     daily["lag_1"] = daily["daily_expense"].shift(1)
     daily["lag_2"] = daily["daily_expense"].shift(2)
     daily["lag_3"] = daily["daily_expense"].shift(3)
@@ -131,16 +147,20 @@ def build_forecast_features(
     daily["rolling_7"] = daily["daily_expense"].rolling(7).mean().shift(1)
     daily["rolling_14"] = daily["daily_expense"].rolling(14).mean().shift(1)
     daily["rolling_28"] = daily["daily_expense"].rolling(28).mean().shift(1)
+    # Calendar features are known in advance and match the training columns.
     daily["day_of_week"] = daily["date"].dt.dayofweek
     daily["day_of_month"] = daily["date"].dt.day
     daily["month"] = daily["date"].dt.month
     daily["is_weekend"] = (daily["day_of_week"] >= 5).astype(int)
     daily["day_number"] = np.arange(len(daily))
 
+    # Select just the feature-date row and enforce the saved training order.
     feature_row = daily.loc[daily["date"] == cutoff, feature_names]
     if feature_row.empty or feature_row.isna().any(axis=None):
         raise ValueError("Unable to generate complete forecasting features.")
 
+    # Return the synthetic-data caveat on every forecast and add another
+    # warning if the input falls outside the training day-number range.
     messages = [EXPERIMENTAL_MESSAGE]
     day_number = int(feature_row["day_number"].iloc[0])
     if not TRAINING_DAY_NUMBER_MIN <= day_number <= TRAINING_DAY_NUMBER_MAX:
@@ -164,6 +184,7 @@ def predict_next_day_expense(
     prediction_date: date,
 ) -> dict:
     """Return an experimental next-day expense forecast."""
+    # Feature construction can return no row when history is missing or short.
     generated = build_forecast_features(daily_totals, prediction_date)
     if generated.values is None:
         return {
@@ -175,6 +196,7 @@ def predict_next_day_expense(
             "message": generated.message,
         }
 
+    # Only a complete, correctly ordered feature row reaches the trained model.
     prediction = float(model.predict(generated.values)[0])
     return {
         "status": "OK",

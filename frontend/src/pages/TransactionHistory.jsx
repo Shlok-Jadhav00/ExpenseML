@@ -1,6 +1,21 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
-import { Trash2, Filter, Layers, PieChart as ChartIcon, X, Check } from "lucide-react";
-import { fetchTransactions, deleteTransaction, fetchCategorySummary } from "../lib/api";
+import {
+  Check,
+  Download,
+  Filter,
+  Layers,
+  Pencil,
+  PieChart as ChartIcon,
+  Search,
+  Trash2,
+  X,
+} from "lucide-react";
+import {
+  fetchTransactions,
+  deleteTransaction,
+  fetchCategorySummary,
+  exportLocalTransactionsCsv,
+} from "../lib/api";
 import { formatCurrency, formatDate } from "../lib/formatters";
 import AnomalyBadge from "../components/ui/AnomalyBadge";
 import CategoryPill from "../components/ui/CategoryPill";
@@ -12,6 +27,7 @@ import Toast from "../components/ui/Toast";
 import CategoryBreakdownChart from "../components/charts/CategoryBreakdownChart";
 import { getCategoryColor } from "../lib/categoryColors";
 import { useNavigate } from "react-router-dom";
+import { isAndroidOfflineRuntime } from "../lib/runtime";
 
 const PAGE_SIZE = 20;
 const ALL_CATEGORIES = [
@@ -20,12 +36,14 @@ const ALL_CATEGORIES = [
   { id: "Shopping", label: "Shopping" },
   { id: "Entertainment", label: "Entertainment" },
   { id: "Education", label: "Education" },
+  { id: "Healthcare", label: "Healthcare" },
   { id: "Bills", label: "Bills" },
   { id: "Other", label: "Other" },
 ];
 const TYPES = ["", "expense", "income", "transfer"];
 
 export default function TransactionHistory() {
+  const isOffline = isAndroidOfflineRuntime();
   const navigate = useNavigate();
   const [transactions, setTransactions] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
@@ -37,6 +55,7 @@ export default function TransactionHistory() {
   // Filters
   const [selectedCategories, setSelectedCategories] = useState([]);
   const [filterType, setFilterType] = useState("");
+  const [search, setSearch] = useState("");
   const [showChart, setShowChart] = useState(true);
 
   // Category summary data
@@ -46,17 +65,14 @@ export default function TransactionHistory() {
   });
 
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [exporting, setExporting] = useState(false);
   const [toast, setToast] = useState(null);
 
   // Fetch category summary stats
   const loadCategorySummary = useCallback(async () => {
-    try {
-      const summary = await fetchCategorySummary();
-      if (summary && Array.isArray(summary.categories)) {
-        setCategorySummary(summary);
-      }
-    } catch {
-      // Fallback: gracefully ignore if server doesn't respond
+    const summary = await fetchCategorySummary();
+    if (summary && Array.isArray(summary.categories)) {
+      setCategorySummary(summary);
     }
   }, []);
 
@@ -75,6 +91,7 @@ export default function TransactionHistory() {
         const data = await fetchTransactions({
           categories: selectedCategories.length > 0 ? selectedCategories : undefined,
           type: filterType || undefined,
+          search: isOffline ? search.trim() || undefined : undefined,
           limit: PAGE_SIZE,
           offset: currentOffset,
         });
@@ -94,12 +111,14 @@ export default function TransactionHistory() {
         setLoadingMore(false);
       }
     },
-    [offset, selectedCategories, filterType]
+    [offset, selectedCategories, filterType, search, isOffline]
   );
 
   // Initial load
   useEffect(() => {
-    loadCategorySummary();
+    loadCategorySummary().catch((err) =>
+      setToast({ type: "error", message: `Category summary unavailable: ${err.message}` })
+    );
   }, [loadCategorySummary]);
 
   // Reload table on filter change
@@ -108,7 +127,7 @@ export default function TransactionHistory() {
     setTransactions([]);
     loadData(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [selectedCategories, filterType]);
+  }, [selectedCategories, filterType, search]);
 
   // Category toggle handler
   function toggleCategory(cat) {
@@ -147,17 +166,31 @@ export default function TransactionHistory() {
     if (!deleteTarget) return;
     try {
       await deleteTransaction(deleteTarget.id);
-      setTransactions((prev) => prev.filter((t) => t.id !== deleteTarget.id));
-      setTotalCount((prev) => prev - 1);
-      loadCategorySummary(); // refresh categories after deletion
+      setTransactions((prev) => prev.filter((transaction) => transaction.id !== deleteTarget.id));
+      setTotalCount((count) => Math.max(0, count - 1));
       setToast({
         type: "success",
         message: `"${deleteTarget.name}" deleted successfully`,
       });
+      await Promise.all([loadData(true), loadCategorySummary()]).catch((err) =>
+        setToast({ type: "error", message: `Deleted, but refresh failed: ${err.message}` })
+      );
     } catch (err) {
       setToast({ type: "error", message: err.message });
     } finally {
       setDeleteTarget(null);
+    }
+  }
+
+  async function handleExport() {
+    setExporting(true);
+    try {
+      await exportLocalTransactionsCsv();
+      setToast({ type: "success", message: "CSV export is ready to share." });
+    } catch (err) {
+      setToast({ type: "error", message: err.message });
+    } finally {
+      setExporting(false);
     }
   }
 
@@ -192,7 +225,19 @@ export default function TransactionHistory() {
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-end gap-2.5">
+          {isOffline && (
+            <button
+              type="button"
+              onClick={handleExport}
+              disabled={exporting}
+              className="inline-flex items-center gap-1.5 rounded-control border border-border-subtle bg-surface px-3 py-1.5 text-xs font-medium text-text-secondary transition-colors hover:bg-surface-secondary hover:text-text-primary disabled:opacity-50"
+              aria-label="Export all transactions as CSV"
+            >
+              <Download size={14} aria-hidden="true" />
+              {exporting ? "Preparing…" : "Export CSV"}
+            </button>
+          )}
           {/* Toggle Category Chart */}
           <button
             type="button"
@@ -224,6 +269,25 @@ export default function TransactionHistory() {
           </select>
         </div>
       </div>
+
+      {isOffline && (
+        <label className="relative block">
+          <Search
+            size={16}
+            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            maxLength={100}
+            placeholder="Search name, note, category, or account"
+            aria-label="Search local transactions"
+            className="w-full rounded-control border border-border-subtle bg-surface-secondary py-2.5 pl-9 pr-3 text-sm text-text-primary placeholder:text-text-secondary focus:outline-none focus:ring-2 focus:ring-focus-ring"
+          />
+        </label>
+      )}
 
       {/* ── Embedded Category-Wise Chart ── */}
       {showChart && categorySummary.categories.length > 0 && (
@@ -399,13 +463,28 @@ export default function TransactionHistory() {
                         <AnomalyBadge status={tx.anomaly_status} />
                       </td>
                       <td className="px-4 py-3 text-center">
-                        <button
-                          onClick={() => setDeleteTarget(tx)}
-                          className="p-1.5 rounded-control text-text-secondary hover:text-status-anomaly hover:bg-status-anomaly/10 transition-colors"
-                          aria-label={`Delete transaction: ${tx.name}`}
-                        >
-                          <Trash2 size={14} />
-                        </button>
+                        <div className="inline-flex items-center gap-1">
+                          {isOffline && (
+                            <button
+                              type="button"
+                              onClick={() =>
+                                navigate("/add", { state: { transaction: tx } })
+                              }
+                              className="rounded-control p-1.5 text-text-secondary transition-colors hover:bg-surface-secondary hover:text-text-primary"
+                              aria-label={`Edit transaction: ${tx.name}`}
+                            >
+                              <Pencil size={14} aria-hidden="true" />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => setDeleteTarget(tx)}
+                            className="rounded-control p-1.5 text-text-secondary transition-colors hover:bg-status-anomaly/10 hover:text-status-anomaly"
+                            aria-label={`Delete transaction: ${tx.name}`}
+                          >
+                            <Trash2 size={14} aria-hidden="true" />
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}

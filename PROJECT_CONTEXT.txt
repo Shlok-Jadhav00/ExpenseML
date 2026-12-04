@@ -1,0 +1,263 @@
+EXPENSE INTELLIGENCE PROJECT — ANTIGRAVITY HANDOFF
+===================================================
+
+Purpose
+-------
+This file explains the current state of the project to an AI coding agent.
+Read this before modifying the project.
+
+PROJECT GOAL
+------------
+We are building an ML-based personal expense analysis system for college students.
+The user manually enters an expense using fields such as:
+- date
+- name / merchant
+- amount
+- category
+- account
+- type (income / expense / transfer)
+- note
+
+The project is NOT a simple expense tracker. The main AIML goal is to analyze
+spending behavior and provide useful, explainable insights.
+
+Current planned ML features:
+1. Anomaly detection — detect expenses that are unusual for the user's spending pattern.
+2. Cash-flow prediction — another team member is developing this model.
+3. Future enhancement: personalized spending behavior analysis / clustering.
+
+IMPORTANT CURRENT STATUS
+------------------------
+The anomaly-detection model is already trained and tested locally.
+Do NOT retrain, replace, or redesign the model unless explicitly requested.
+Do NOT modify the trained .pkl files.
+
+CURRENT ANOMALY MODEL
+---------------------
+Algorithm:
+- IsolationForest from scikit-learn
+
+Features used by the final model:
+- amount
+- category_zscore
+
+category_zscore is calculated using category-level statistics stored in:
+- category_stats.pkl
+
+The model file is:
+- ml/anomaly_model.pkl
+
+The statistics file is:
+- ml/category_stats.pkl
+
+The inference code is:
+- ml/anomaly_model.py
+
+The inference function is:
+- analyze_expense(amount, category)
+
+The function returns a dictionary similar to:
+{
+    "status": "Anomaly" or "Normal",
+    "anomaly_score": float,
+    "category_average": float,
+    "category_zscore": float
+}
+
+Example tested behavior:
+- 1500 Food -> Anomaly
+- 200 Food -> Normal
+- 100 Food -> Normal
+- 300 Food -> Normal
+- 2000 Shopping -> Anomaly
+- 100 Transport -> Normal
+
+The exact threshold is NOT a universal financial rule. The current model was
+trained using synthetic data for development/testing.
+
+MODEL VALIDATION
+----------------
+A controlled test was created with 100 normal transactions and 20 artificially
+increased anomalous transactions.
+
+Model version using amount + category_zscore achieved approximately:
+- Accuracy: 96%
+- Normal precision: 98%
+- Normal recall: 97%
+- Anomaly precision: 86%
+- Anomaly recall: 90%
+- Anomaly F1: 88%
+
+These metrics are only development results on synthetic/controlled test data.
+Do NOT present 96% as real-world performance.
+
+DATASET STATUS
+--------------
+We currently DO NOT have real student expense data.
+The 1,000-row development dataset is synthetic.
+Do not claim that the model has been validated on real student financial data.
+
+The future data strategy is:
+1. Synthetic data for development/testing.
+2. Public financial datasets for additional experiments where appropriate.
+3. Anonymized student transaction data later for real-world validation.
+
+PRIVACY REQUIREMENT
+-------------------
+Never store or request sensitive banking information such as:
+- bank account numbers
+- UPI IDs
+- card numbers
+- passwords
+- authentication credentials
+- personal financial identifiers not needed by the application
+
+For future user data, prefer anonymized/structured transaction records.
+
+CURRENT LOCAL PROJECT STRUCTURE
+------------------------------
+Expected current structure:
+
+ExpenseML/
+├── data/
+├── ml/
+│   ├── anomaly_model.py
+│   ├── anomaly_model.pkl
+│   └── category_stats.pkl
+├── models/
+├── notebooks/
+│   └── 01_Anomaly_Detection.ipynb
+└── requirements.txt
+
+The exact existing files should be inspected before creating duplicates.
+
+PYTHON / ML ENVIRONMENT
+-----------------------
+The local environment currently uses:
+- Python 3.14.x
+- pandas
+- numpy
+- scikit-learn 1.8.0
+- joblib
+
+The trained .pkl model is compatible with the current local scikit-learn version.
+Do not downgrade or change scikit-learn unless explicitly requested.
+
+WHAT THE USER WANTS NEXT
+-------------------------
+The next development task is to add a FastAPI backend around the existing ML model.
+
+DO NOT change the trained model.
+DO NOT rewrite the ML logic unless required for API integration.
+DO NOT create a second anomaly model.
+
+The backend should eventually provide an endpoint similar to:
+
+POST /analyze
+
+Request JSON:
+{
+    "amount": 1500,
+    "category": "Food"
+}
+
+Response JSON should expose the result from analyze_expense(), for example:
+{
+    "status": "Anomaly",
+    "anomaly_score": -0.04,
+    "category_average": 303.10,
+    "category_zscore": 10.38
+}
+
+FASTAPI REQUIREMENTS
+--------------------
+When adding FastAPI:
+1. Inspect the existing project before modifying it.
+2. Create a clean backend/ directory if one does not already exist.
+3. Add a FastAPI application, preferably backend/main.py.
+4. Add a POST /analyze endpoint.
+5. Use Pydantic request validation.
+6. Import and call ml.anomaly_model.analyze_expense().
+7. Return JSON.
+8. Do not duplicate the model-loading code in multiple places.
+9. Add only necessary dependencies.
+10. Run the API locally and test the endpoint.
+11. Explain every file created or modified.
+
+EXPECTED FUTURE APPLICATION FLOW
+--------------------------------
+React frontend
+      |
+      v
+FastAPI backend
+      |
+      +----> SQLite/database
+      |
+      +----> anomaly_model.py
+      |
+      +----> teammate's cash-flow model
+      |
+      v
+JSON insights
+      |
+      v
+React dashboard
+
+PLANNED USER INPUT
+------------------
+Example expense:
+- Name: Swiggy
+- Amount: 1500
+- Category: Food
+- Account: Savings
+- Type: Expense
+- Note: Dinner
+
+Later the database will store transactions and user/account information.
+
+TECH STACK
+----------
+Current / planned:
+- ML: Python, pandas, NumPy, scikit-learn, joblib
+- Backend: FastAPI, Pydantic
+- Database: SQLite initially
+- Frontend: React + Vite
+- UI: Tailwind CSS (planned)
+- Charts: Recharts (planned)
+
+DEVELOPMENT PRINCIPLES
+----------------------
+- Keep the ML layer separate from the API layer.
+- Keep the backend modular and simple.
+- Prefer understandable code over unnecessary abstraction.
+- Do not add LLMs, deep learning, or extra frameworks unless explicitly requested.
+- Do not build automatic UPI/bank scraping at this stage.
+- The current goal is a working academic prototype, not a commercial banking product.
+
+CURRENT SUCCESS CRITERION
+-------------------------
+The immediate milestone is:
+
+User sends:
+{
+    "amount": 1500,
+    "category": "Food"
+}
+
+FastAPI calls the existing trained model and returns an anomaly result.
+
+After this milestone, the next steps will be database integration and frontend integration.
+
+IMPORTANT FOR THE CODING AGENT
+------------------------------
+Before editing anything:
+1. Inspect the repository structure.
+2. Inspect ml/anomaly_model.py.
+3. Verify that anomaly_model.pkl and category_stats.pkl exist.
+4. Preserve the current working ML model.
+5. Implement only the requested backend work.
+6. Run a local test after changes.
+7. Report exactly what was changed and how to run it.
+
+END OF HANDOFF
+==============

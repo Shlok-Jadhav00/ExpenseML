@@ -1,0 +1,315 @@
+ANTIGRAVITY_AGENT_INSTRUCTIONS.txt
+
+PROJECT: Expense Intelligence / Personal Expense Analysis System
+
+PURPOSE OF THIS FILE
+This file gives the coding agent working rules and project-development workflow.
+Read this before making changes to the repository.
+
+==================================================
+1. DEVELOPMENT WORKFLOW
+==================================================
+
+Use a PLAN -> APPROVAL -> IMPLEMENT -> VERIFY workflow.
+
+When the user gives a task:
+
+1. Inspect the existing project before changing anything.
+2. Explain the current relevant files/components briefly.
+3. Create a clear implementation plan.
+4. DO NOT modify, create, delete, install, or overwrite project files while in PLAN mode.
+5. Wait for the user to explicitly say "OK", "implement", "go ahead", or an equivalent approval.
+6. Only after explicit approval:
+   - implement the plan,
+   - run the necessary checks/tests,
+   - report exactly what changed,
+   - report any issues or assumptions.
+
+If the user changes the requirements during planning, update the plan before implementation.
+
+Never silently turn a plan into implementation.
+
+==================================================
+2. PROJECT-SPECIFIC CONTEXT
+==================================================
+
+The project is a software-only AIML/MDM personal expense analysis system.
+
+Target users:
+- Initially college students / young users.
+- The system should analyze spending behavior rather than simply store expenses.
+
+The user enters a transaction manually using structured fields such as:
+- date
+- name
+- amount
+- category
+- account
+- type
+- note
+
+Example:
+Swiggy | ₹350 | Food | Savings | Expense | Dinner
+
+The system's intelligence focuses on:
+1. Spending anomaly detection
+2. Cash-flow / future spending prediction (being developed by the second team member)
+3. Personalized spending insights
+4. Later, possible spending-pattern / clustering analysis
+
+Do NOT add IoT.
+
+Do NOT assume automatic bank/UPI access is required.
+The first version should work with user-entered or imported transaction data.
+
+==================================================
+3. CURRENT ML STATUS
+==================================================
+
+Model 1: Category-aware spending anomaly detection
+
+Current approach:
+- Python
+- Pandas
+- NumPy
+- scikit-learn
+- IsolationForest
+- category-level statistics
+- category z-score feature
+
+Current trained files:
+- ml/anomaly_model.pkl
+- ml/category_stats.pkl
+
+Current inference entry point:
+- ml/anomaly_model.py
+- function: analyze_expense(amount, category)
+
+Current behavior tested successfully:
+- ₹1500 Food -> Anomaly
+- ₹200 Food -> Normal
+
+The model was trained using synthetic transaction data for development/testing.
+Do NOT represent the synthetic-data evaluation metrics as real-world performance.
+
+Important:
+- Do not retrain, replace, overwrite, or alter the trained model unless the user explicitly requests it.
+- Do not silently change the scikit-learn version expected by the current model.
+- Keep model and preprocessing/statistics artifacts synchronized.
+- If model retraining is needed, explain why, obtain approval, retrain reproducibly, and regenerate all dependent artifacts together.
+
+==================================================
+4. CURRENT PROJECT STRUCTURE
+==================================================
+
+Expected structure includes:
+
+ExpenseML/
+├── data/
+├── ml/
+│   ├── anomaly_model.py
+│   ├── anomaly_model.pkl
+│   └── category_stats.pkl
+├── models/
+├── notebooks/
+│   └── 01_Anomaly_Detection.ipynb
+└── requirements.txt
+
+The exact repository may evolve.
+Before changing structure, inspect what already exists.
+
+==================================================
+5. TARGET TECH STACK
+==================================================
+
+ML:
+- Python
+- Pandas
+- NumPy
+- scikit-learn
+- Joblib
+- Jupyter/Colab for experimentation
+
+Backend:
+- FastAPI
+- Pydantic
+- SQLite initially
+- SQLAlchemy when database integration is introduced
+
+Frontend:
+- React
+- Vite
+- Tailwind CSS
+- Recharts or another lightweight charting library
+
+The architecture should remain simple and understandable for a two-person student team.
+
+Avoid adding technologies unless there is a clear reason.
+
+==================================================
+6. FASTAPI INTEGRATION GOAL
+==================================================
+
+When asked to add FastAPI:
+
+- Do not modify the ML algorithm unnecessarily.
+- Import and reuse analyze_expense().
+- Expose a clean API endpoint such as:
+  POST /analyze
+
+Example input:
+{
+  "amount": 1500,
+  "category": "Food"
+}
+
+Example response should expose useful structured information such as:
+- status
+- anomaly_score
+- category_average
+- category_zscore
+
+Also add basic health/root endpoint(s) where appropriate.
+
+The API should be testable locally before frontend integration.
+
+==================================================
+7. UI / DESIGN WORKFLOW
+==================================================
+
+If UI work is requested:
+Before making any frontend modification, read DESIGN_SYSTEM.md in full. All new pages, components, UI changes, charts and visual updates must follow its color palette, typography, spacing, component styling and design philosophy. Reuse existing design tokens and components. Do not introduce a new theme, palette, styling framework or redesign unless explicitly requested by the user.
+
+- Inspect existing UI first.
+- Preserve established design choices unless the user asks for a redesign.
+- Prefer clean, minimal, readable interfaces.
+- Do not add decorative complexity that does not help the user.
+
+USE STITCH SKILLS WHENEVER THEY ARE RELEVANT AND AVAILABLE.
+
+Before implementing substantial UI work:
+- use Stitch/design skills to explore or generate the relevant interface direction when appropriate,
+- inspect the result,
+- then implement the approved design in the project.
+
+Do not use design tooling as an excuse to change unrelated application logic.
+
+
+==================================================
+8. CODE HYGIENE
+==================================================
+
+Follow strong code hygiene throughout the project.
+
+Requirements:
+- Keep functions small and focused.
+- Use descriptive names.
+- Avoid duplicated logic.
+- Avoid magic numbers and unexplained constants where practical.
+- Keep ML code separate from API/UI code.
+- Do not hard-code machine-specific absolute paths.
+- Use pathlib or configuration for paths.
+- Validate user input.
+- Handle missing/invalid categories gracefully.
+- Return useful error messages without leaking sensitive information.
+- Add comments only where they explain a non-obvious reason.
+- Do not leave debug prints, temporary files, dead code, commented-out experiments, or unused imports.
+- Do not introduce broad refactors while implementing a small feature.
+- Preserve backward compatibility unless the task explicitly requires a breaking change.
+
+Use type hints where useful.
+Use consistent formatting.
+Keep dependencies minimal.
+Update requirements when dependencies are intentionally added.
+
+==================================================
+9. DATA AND PRIVACY
+==================================================
+
+Financial information is sensitive.
+
+Never:
+- commit real bank statements containing personal identifiers,
+- commit UPI IDs,
+- commit account numbers,
+- commit card numbers,
+- commit phone numbers,
+- commit personal secrets or credentials.
+
+Use:
+- synthetic data for development,
+- public datasets where appropriate,
+- anonymized data for research/validation.
+
+Add appropriate entries to .gitignore for local/private data.
+
+==================================================
+10. TESTING AND VERIFICATION
+==================================================
+
+After implementation:
+1. Run the relevant tests/checks.
+2. Verify imports.
+3. Start the relevant service if applicable.
+4. Test the changed endpoint or feature.
+5. Confirm existing functionality still works.
+6. Report the results.
+
+For ML changes, include:
+- dataset assumptions,
+- model used,
+- features used,
+- evaluation method,
+- whether the evaluation is synthetic or real.
+
+Never claim a model is accurate simply because it produced plausible predictions.
+
+==================================================
+11. GIT / REPOSITORY HYGIENE
+==================================================
+
+Use meaningful commits when working with Git.
+
+Do not commit:
+- secrets
+- .env files
+- large temporary datasets
+- local Python environments
+- generated caches
+- user financial data
+- unnecessary model artifacts unless the project explicitly requires tracking them
+
+Before suggesting a commit:
+- inspect git diff,
+- remove accidental files,
+- make sure only intended changes are included.
+
+==================================================
+12. COMMUNICATION STYLE
+==================================================
+
+When reporting work:
+- say what you found,
+- say what you plan to change,
+- wait for approval before implementation,
+- after implementation, summarize files changed and verification performed.
+
+If something is uncertain, say so.
+Do not invent missing files, APIs, datasets, or model performance.
+
+==================================================
+13. IMPORTANT AGENT RULE
+==================================================
+
+The user is learning ML and software engineering.
+
+Do not hide major architectural decisions behind automation.
+
+For important changes, explain:
+- what is being changed,
+- why it is needed,
+- how it interacts with the existing project.
+
+Automation is encouraged for boilerplate and repetitive work, but the resulting code must remain understandable and maintainable by the student team.
+
+END OF FILE

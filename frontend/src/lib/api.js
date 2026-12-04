@@ -6,7 +6,13 @@
  * tokens are managed in exactly one place.
  */
 
+import { invoke } from "@tauri-apps/api/core";
+import { isAndroidOfflineRuntime } from "./runtime";
+import { getLocalTodayISO, getTodayISO, getTomorrowISO } from "./formatters";
+
 const BASE_URL = import.meta.env.VITE_API_BASE_URL || "";
+const OFFLINE_API_ERROR =
+  "This feature is not available in the Android offline app yet.";
 
 /** Cached CSRF token — refreshed after login / register. */
 let _csrfToken = null;
@@ -17,6 +23,10 @@ let _csrfToken = null;
  * All requests include credentials so the session cookie is sent.
  */
 async function request(path, options = {}) {
+  if (isAndroidOfflineRuntime()) {
+    throw new Error(OFFLINE_API_ERROR);
+  }
+
   const url = `${BASE_URL}${path}`;
   const { headers: optionHeaders, ...restOptions } = options;
   let response;
@@ -159,9 +169,22 @@ export async function fetchTransactions({
   categories,
   type,
   account,
+  search,
   limit,
   offset,
 } = {}) {
+  if (isAndroidOfflineRuntime()) {
+    return invoke("list_local_transactions", {
+      category,
+      categories,
+      transactionType: type,
+      account,
+      search,
+      limit,
+      offset,
+    });
+  }
+
   const params = new URLSearchParams();
   if (Array.isArray(categories) && categories.length > 0) {
     params.set("categories", categories.join(","));
@@ -178,23 +201,61 @@ export async function fetchTransactions({
 }
 
 export async function fetchCategorySummary() {
+  if (isAndroidOfflineRuntime()) {
+    return invoke("local_category_summary");
+  }
   return request("/transactions/category-summary");
 }
 
-export async function createTransaction(data) {
+export async function fetchLocalDashboardSummary() {
+  if (!isAndroidOfflineRuntime()) {
+    throw new Error(OFFLINE_API_ERROR);
+  }
+  return invoke("local_dashboard_summary", { asOfDate: getLocalTodayISO() });
+}
+
+export async function exportLocalTransactionsCsv() {
+  if (!isAndroidOfflineRuntime()) {
+    throw new Error(OFFLINE_API_ERROR);
+  }
+  return invoke("export_local_transactions_csv");
+}
+
+export async function createTransaction(data, requestId) {
+  if (isAndroidOfflineRuntime()) {
+    return invoke("create_local_transaction", { transaction: data, requestId });
+  }
+
   return mutationRequest("/transactions", {
     method: "POST",
     body: JSON.stringify(data),
   });
 }
 
+export async function updateTransaction(id, data) {
+  if (!isAndroidOfflineRuntime()) {
+    throw new Error("Transaction editing is not available in the web beta.");
+  }
+  return invoke("update_local_transaction", { id, transaction: data });
+}
+
 export async function deleteTransaction(id) {
+  if (isAndroidOfflineRuntime()) {
+    return invoke("delete_local_transaction", { id });
+  }
   return mutationRequest(`/transactions/${id}`, { method: "DELETE" });
 }
 
 /* ── ML Analysis ── */
 
 export async function analyzeExpense(amount, category) {
+  if (isAndroidOfflineRuntime()) {
+    return invoke("analyze_local_expense", {
+      amount,
+      category,
+      asOfDate: getTodayISO(),
+    });
+  }
   return mutationRequest("/analyze", {
     method: "POST",
     body: JSON.stringify({ amount, category }),
@@ -204,11 +265,22 @@ export async function analyzeExpense(amount, category) {
 /* ── Forecast ── */
 
 export async function getForecast(date) {
+  if (isAndroidOfflineRuntime()) {
+    return invoke("local_expense_forecast", {
+      predictionDate: date || getTomorrowISO(),
+      asOfDate: getLocalTodayISO(),
+    });
+  }
   const qs = date ? `?date=${date}` : "";
   return request(`/forecast${qs}`);
 }
 
 export async function getCashflowForecast(date) {
+  if (isAndroidOfflineRuntime()) {
+    return invoke("local_cashflow_forecast", {
+      forecastDate: date || getLocalTodayISO(),
+    });
+  }
   const qs = date ? `?date=${date}` : "";
   return request(`/cashflow-forecast${qs}`);
 }

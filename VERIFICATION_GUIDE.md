@@ -18,7 +18,7 @@ py -m venv .venv
 ## 3. Install dependencies
 
 ```powershell
-pip install -r requirements.txt
+pip install -r requirements.txt,
 ```
 
 ## 4. Start the FastAPI server

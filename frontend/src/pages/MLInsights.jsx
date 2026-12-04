@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { analyzeExpense, getCashflowForecast, getForecast } from "../lib/api";
 import { formatCurrency, formatDate } from "../lib/formatters";
+import { isAndroidOfflineRuntime } from "../lib/runtime";
 import AnomalyBadge from "../components/ui/AnomalyBadge";
 import LoadingSpinner from "../components/ui/LoadingSpinner";
 import ErrorBanner from "../components/ui/ErrorBanner";
@@ -18,11 +19,26 @@ const CATEGORIES = [
   "Transport",
   "Entertainment",
   "Education",
+  "Healthcare",
   "Bills",
   "Other",
 ];
 
+function OfflineModelStatus({ modelName, description }) {
+  return (
+    <div className="rounded-control border border-border-subtle bg-surface-secondary p-4">
+      <span className="inline-flex rounded-badge bg-status-warning/15 px-2.5 py-0.5 text-xs font-medium text-status-warning">
+        Not available offline yet
+      </span>
+      <p className="mt-3 text-sm font-medium text-text-primary">{modelName}</p>
+      <p className="mt-1 text-xs leading-5 text-text-secondary">{description}</p>
+    </div>
+  );
+}
+
 export default function MLInsights() {
+  const isOffline = isAndroidOfflineRuntime();
+
   /* ── Anomaly Analyzer state ── */
   const [analyzeForm, setAnalyzeForm] = useState({
     amount: "",
@@ -39,14 +55,14 @@ export default function MLInsights() {
 
   /* ── Seven-day cash-flow forecast state ── */
   const [cashflowForecast, setCashflowForecast] = useState(null);
-  const [cashflowLoading, setCashflowLoading] = useState(true);
+  const [cashflowLoading, setCashflowLoading] = useState(!isOffline);
   const [cashflowError, setCashflowError] = useState(null);
 
   /* Load forecast on mount */
   useEffect(() => {
     loadForecast();
     loadCashflowForecast();
-  }, []);
+  }, [isOffline]);
 
   async function loadForecast() {
     setForecastLoading(true);
@@ -116,8 +132,9 @@ export default function MLInsights() {
             </h2>
           </div>
           <p className="text-xs text-text-secondary mb-4">
-            Test a hypothetical expense against the trained IsolationForest model
-            without saving it to your records.
+            {isOffline
+              ? "Test an amount against the on-device model and your local category history. The test is not saved."
+              : "Test a hypothetical expense against the trained IsolationForest model without saving it to your records."}
           </p>
 
           <form onSubmit={handleAnalyze} className="space-y-4">
@@ -289,6 +306,22 @@ export default function MLInsights() {
                       </p>
                     </div>
                   </div>
+                  {forecast.warning && (
+                    <p className="text-xs text-status-warning leading-relaxed">
+                      {forecast.warning}
+                    </p>
+                  )}
+                  {forecast.message && (
+                    <div className="flex items-start gap-2 p-3 rounded-control bg-background border border-border-subtle">
+                      <Info
+                        size={14}
+                        className="text-text-secondary mt-0.5 shrink-0"
+                      />
+                      <p className="text-xs text-text-secondary leading-relaxed">
+                        {forecast.message}
+                      </p>
+                    </div>
+                  )}
                 </>
               ) : (
                 <div className="p-4 rounded-control bg-surface-secondary border border-border-subtle">
@@ -331,19 +364,6 @@ export default function MLInsights() {
                 </div>
               )}
 
-              {/* Academic disclaimer */}
-              <div className="flex items-start gap-2 p-3 rounded-control bg-background border border-border-subtle">
-                <Info
-                  size={14}
-                  className="text-text-secondary mt-0.5 shrink-0"
-                />
-                <p className="text-xs text-text-secondary leading-relaxed">
-                  Powered by IsolationForest &amp; Ridge Regression on
-                  historical transactions. Trained on synthetic data — not
-                  validated on real financial data. For academic demonstration
-                  purposes only.
-                </p>
-              </div>
             </div>
           ) : null}
         </div>

@@ -1,8 +1,9 @@
-import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRef, useState } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Send } from "lucide-react";
-import { createTransaction } from "../lib/api";
+import { createTransaction, updateTransaction } from "../lib/api";
 import { getTodayISO } from "../lib/formatters";
+import { isAndroidOfflineRuntime } from "../lib/runtime";
 import AnomalyBadge from "../components/ui/AnomalyBadge";
 import Toast from "../components/ui/Toast";
 
@@ -12,6 +13,7 @@ const CATEGORIES = [
   "Transport",
   "Entertainment",
   "Education",
+  "Healthcare",
   "Bills",
   "Other",
 ];
@@ -30,13 +32,39 @@ const INITIAL_FORM = {
   note: "",
 };
 
+function newRequestId() {
+  const bytes = new Uint8Array(16);
+  globalThis.crypto.getRandomValues(bytes);
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
+}
+
 export default function AddTransaction() {
+  const isOffline = isAndroidOfflineRuntime();
+  const location = useLocation();
   const navigate = useNavigate();
-  const [form, setForm] = useState(INITIAL_FORM);
+  const editingTransaction = isOffline ? location.state?.transaction : null;
+  const [form, setForm] = useState(() =>
+    editingTransaction
+      ? {
+          date: editingTransaction.date,
+          name: editingTransaction.name,
+          amount: String(editingTransaction.amount),
+          category: editingTransaction.category || "",
+          account: editingTransaction.account,
+          to_account: editingTransaction.to_account || "",
+          type: editingTransaction.type,
+          note: editingTransaction.note || "",
+        }
+      : INITIAL_FORM
+  );
   const [errors, setErrors] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [toast, setToast] = useState(null);
   const [result, setResult] = useState(null);
+  const createRequestId = useRef(null);
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -105,19 +133,46 @@ export default function AddTransaction() {
         type: form.type,
         note: form.note.trim() || null,
       };
-      const data = await createTransaction(payload);
-      setResult(data);
-      setToast({
-        type: "success",
-        message:
-          form.type === "transfer"
-            ? "Transfer saved successfully"
-            : form.type === "income"
-              ? "Income saved successfully"
-              : `Transaction saved — ${data.anomaly_status === "Anomaly" ? "flagged as anomaly" : "marked as normal"}`,
-      });
+      const requestFingerprint = JSON.stringify(payload);
+      if (
+        isOffline &&
+        !editingTransaction &&
+        createRequestId.current?.payload !== requestFingerprint
+      ) {
+        createRequestId.current = {
+          payload: requestFingerprint,
+          id: newRequestId(),
+        };
+      }
+      const requestId = isOffline && !editingTransaction
+        ? createRequestId.current.id
+        : undefined;
+      const data = editingTransaction
+        ? await updateTransaction(editingTransaction.id, payload)
+        : await createTransaction(payload, requestId);
+      createRequestId.current = null;
+      if (isOffline) {
+        setResult(data);
+        setToast({
+          type: "success",
+          message: editingTransaction
+            ? "Transaction updated on this device."
+            : "Transaction saved on this device.",
+        });
+      } else {
+        setResult(data);
+        setToast({
+          type: "success",
+          message:
+            form.type === "transfer"
+              ? "Transfer saved successfully"
+              : form.type === "income"
+                ? "Income saved successfully"
+                : `Transaction saved — ${data.anomaly_status === "Anomaly" ? "flagged as anomaly" : "marked as normal"}`,
+        });
+      }
       /* Redirect after a brief pause so the user sees the result */
-      setTimeout(() => navigate("/"), 2000);
+      setTimeout(() => navigate(editingTransaction ? "/history" : "/"), 2000);
     } catch (err) {
       setToast({ type: "error", message: err.message });
     } finally {
@@ -134,11 +189,12 @@ export default function AddTransaction() {
     <div className="max-w-xl mx-auto">
       <div className="rounded-card bg-surface border border-border-subtle shadow-card p-6 md:p-8">
         <h1 className="text-lg font-semibold text-text-primary mb-1">
-          Add Transaction
+          {editingTransaction ? "Edit Transaction" : "Add Transaction"}
         </h1>
         <p className="text-sm text-text-secondary mb-6">
-          Record a new expense, income, or transfer. Expenses are automatically
-          analysed for anomalies.
+          {isOffline
+            ? "Record an expense, income, or transfer in this device’s encrypted local database."
+            : "Record a new expense, income, or transfer. Expenses are automatically analysed for anomalies."}
         </p>
 
         <form onSubmit={handleSubmit} className="space-y-5" noValidate>
@@ -167,6 +223,7 @@ export default function AddTransaction() {
                 type="text"
                 name="name"
                 value={form.name}
+                maxLength={120}
                 onChange={handleChange}
                 placeholder="e.g. Swiggy"
                 className={inputBase}
@@ -188,6 +245,7 @@ export default function AddTransaction() {
               onChange={handleChange}
               placeholder="0.00"
               min="0.01"
+              max="1000000000"
               step="0.01"
               className={`${inputBase} font-mono`}
             />
@@ -306,6 +364,7 @@ export default function AddTransaction() {
               id="tx-note"
               name="note"
               value={form.note}
+              maxLength={500}
               onChange={handleChange}
               rows={2}
               placeholder="Add a quick note…"
@@ -316,11 +375,21 @@ export default function AddTransaction() {
           {/* Submit */}
           <button
             type="submit"
-            disabled={submitting}
+            disabled={submitting || Boolean(result)}
             className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-control bg-action-primary text-background font-semibold text-sm hover:bg-action-primary/85 active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed transition-all"
           >
             <Send size={16} strokeWidth={2} />
-            {submitting ? "Saving…" : "Save Transaction"}
+            {submitting
+              ? editingTransaction
+                ? "Updating…"
+                : "Saving…"
+              : result
+                ? editingTransaction
+                  ? "Updated"
+                  : "Saved"
+                : editingTransaction
+                ? "Update Transaction"
+                : "Save Transaction"}
           </button>
         </form>
 
@@ -329,15 +398,15 @@ export default function AddTransaction() {
           <div className="mt-6 p-4 rounded-control bg-surface-secondary border border-border-subtle flex items-center justify-between">
             <div>
               <p className="text-sm text-text-primary font-medium">
-                ML Evaluation Result
+                {isOffline ? "On-device anomaly result" : "ML Evaluation Result"}
               </p>
               <p className="text-xs text-text-secondary mt-0.5">
                 {result.anomaly_score != null
-                  ? `Anomaly score: ${result.anomaly_score.toFixed(4)}`
+                  ? `Anomaly score: ${Number(result.anomaly_score).toFixed(4)}`
                   : "No score available for this transaction type"}
               </p>
             </div>
-            <AnomalyBadge status={result.anomaly_status} />
+            <AnomalyBadge status={result.anomaly_status || result.status} />
           </div>
         )}
       </div>

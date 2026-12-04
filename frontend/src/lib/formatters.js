@@ -23,7 +23,7 @@ export function formatCurrency(amount) {
  */
 export function formatDate(dateValue) {
   if (!dateValue) return "";
-  const d = typeof dateValue === "string" ? new Date(dateValue) : dateValue;
+  const d = parseDate(dateValue);
   return d.toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
@@ -37,7 +37,7 @@ export function formatDate(dateValue) {
  */
 export function formatShortDate(dateValue) {
   if (!dateValue) return "";
-  const d = typeof dateValue === "string" ? new Date(dateValue) : dateValue;
+  const d = parseDate(dateValue);
   return d.toLocaleDateString("en-IN", {
     day: "numeric",
     month: "short",
@@ -65,5 +65,30 @@ export function getTodayFormatted() {
  * Get today in YYYY-MM-DD format for date inputs.
  */
 export function getTodayISO() {
-  return new Date().toISOString().split("T")[0];
+  return getLocalTodayISO();
+}
+
+function parseDate(dateValue) {
+  if (typeof dateValue !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(dateValue)) {
+    return dateValue instanceof Date ? dateValue : new Date(dateValue);
+  }
+  const [year, month, day] = dateValue.split("-").map(Number);
+  return new Date(year, month - 1, day);
+}
+
+function toLocalISODate(date) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
+
+export function getLocalTodayISO() {
+  return toLocalISODate(new Date());
+}
+
+export function getTomorrowISO() {
+  const tomorrow = new Date();
+  tomorrow.setDate(tomorrow.getDate() + 1);
+  return toLocalISODate(tomorrow);
 }

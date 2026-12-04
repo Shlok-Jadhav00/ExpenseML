@@ -7,8 +7,14 @@ import {
   TrendingUp,
   ArrowRight,
 } from "lucide-react";
-import { fetchTransactions, getForecast } from "../lib/api";
-import { formatCurrency, formatDate } from "../lib/formatters";
+import {
+  fetchTransactions,
+  fetchLocalDashboardSummary,
+  getForecast,
+  getCashflowForecast,
+} from "../lib/api";
+import { formatCurrency, formatDate, getLocalTodayISO } from "../lib/formatters";
+import { isAndroidOfflineRuntime } from "../lib/runtime";
 import MetricCard from "../components/ui/MetricCard";
 import AnomalyBadge from "../components/ui/AnomalyBadge";
 import CategoryPill from "../components/ui/CategoryPill";
@@ -19,10 +25,15 @@ import CategoryDonut from "../components/charts/CategoryDonut";
 import SpendingTrend from "../components/charts/SpendingTrend";
 
 export default function Dashboard() {
+  const isOffline = isAndroidOfflineRuntime();
   const navigate = useNavigate();
   const [transactions, setTransactions] = useState([]);
   const [totalCount, setTotalCount] = useState(0);
+  const [dashboardSummary, setDashboardSummary] = useState(null);
   const [forecast, setForecast] = useState(null);
+  const [forecastError, setForecastError] = useState(null);
+  const [cashflowForecast, setCashflowForecast] = useState(null);
+  const [cashflowForecastError, setCashflowForecastError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
@@ -30,13 +41,32 @@ export default function Dashboard() {
     setLoading(true);
     setError(null);
     try {
-      const [txData, fcData] = await Promise.all([
+      const forecastRequest = isOffline
+        ? getForecast()
+            .then((data) => ({ data, error: null }))
+            .catch((err) => ({ data: null, error: err.message }))
+        : getForecast()
+            .catch(() => null)
+            .then((data) => ({ data, error: null }));
+      const cashflowRequest = isOffline
+        ? getCashflowForecast()
+            .then((data) => ({ data, error: null }))
+            .catch((err) => ({ data: null, error: err.message }))
+        : Promise.resolve({ data: null, error: null });
+      const summaryRequest = isOffline ? fetchLocalDashboardSummary() : Promise.resolve(null);
+      const [txData, forecastResult, cashflowResult, summary] = await Promise.all([
         fetchTransactions({ limit: 500 }),
-        getForecast().catch(() => null),
+        forecastRequest,
+        cashflowRequest,
+        summaryRequest,
       ]);
       setTransactions(txData.transactions);
       setTotalCount(txData.count);
-      setForecast(fcData);
+      setDashboardSummary(summary);
+      setForecast(forecastResult.data);
+      setForecastError(forecastResult.error);
+      setCashflowForecast(cashflowResult.data);
+      setCashflowForecastError(cashflowResult.error);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -51,17 +81,21 @@ export default function Dashboard() {
   /* ── Computed metrics from real data ── */
   const metrics = useMemo(() => {
     const expenses = transactions.filter((t) => t.type === "expense");
-    const totalExpenses = expenses.reduce((sum, t) => sum + t.amount, 0);
-
-    const now = new Date();
-    const currentMonth = now.getMonth();
-    const currentYear = now.getFullYear();
-    const monthlyExpenses = expenses
-      .filter((t) => {
-        const d = new Date(t.date);
-        return d.getMonth() === currentMonth && d.getFullYear() === currentYear;
-      })
-      .reduce((sum, t) => sum + t.amount, 0);
+    const totalExpenses = dashboardSummary?.total_expenses ??
+      expenses.reduce((sum, t) => sum + t.amount, 0);
+    const totalIncome = dashboardSummary?.total_income ??
+      transactions
+        .filter((t) => t.type === "income")
+        .reduce((sum, t) => sum + t.amount, 0);
+    const currentMonth = getLocalTodayISO().slice(0, 7);
+    const monthlyExpenses = dashboardSummary?.monthly_expenses ??
+      expenses
+        .filter((t) => t.date.slice(0, 7) === currentMonth)
+        .reduce((sum, t) => sum + t.amount, 0);
+    const monthlyIncome = dashboardSummary?.monthly_income ??
+      transactions
+        .filter((t) => t.type === "income" && t.date.slice(0, 7) === currentMonth)
+        .reduce((sum, t) => sum + t.amount, 0);
 
     const anomalies = transactions.filter(
       (t) => t.anomaly_status === "Anomaly"
@@ -72,33 +106,44 @@ export default function Dashboard() {
     expenses.forEach((t) => {
       categoryMap[t.category] = (categoryMap[t.category] || 0) + t.amount;
     });
-    const categoryData = Object.entries(categoryMap)
-      .map(([name, value]) => ({ name, value }))
-      .sort((a, b) => b.value - a.value);
+    const categoryData = dashboardSummary
+      ? dashboardSummary.categories.map(({ name, value }) => ({ name, value }))
+      : Object.entries(categoryMap)
+          .map(([name, value]) => ({ name, value }))
+          .sort((a, b) => b.value - a.value);
 
     /* Daily aggregates for spending trend (last 30 days) */
-    const thirtyDaysAgo = new Date();
-    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    const thirtyDaysAgo = new Date(`${getLocalTodayISO()}T00:00:00`);
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 29);
+    const trendStart = [
+      thirtyDaysAgo.getFullYear(),
+      String(thirtyDaysAgo.getMonth() + 1).padStart(2, "0"),
+      String(thirtyDaysAgo.getDate()).padStart(2, "0"),
+    ].join("-");
     const dailyMap = {};
     expenses
-      .filter((t) => new Date(t.date) >= thirtyDaysAgo)
+      .filter((t) => t.date >= trendStart)
       .forEach((t) => {
         dailyMap[t.date] = (dailyMap[t.date] || 0) + t.amount;
       });
-    const trendData = Object.entries(dailyMap)
-      .map(([date, amount]) => ({ date, amount }))
-      .sort((a, b) => a.date.localeCompare(b.date));
+    const trendData = dashboardSummary
+      ? dashboardSummary.trend_data
+      : Object.entries(dailyMap)
+          .map(([date, amount]) => ({ date, amount }))
+          .sort((a, b) => a.date.localeCompare(b.date));
 
     return {
       totalExpenses,
+      totalIncome,
       monthlyExpenses,
+      monthlyIncome,
       anomalies,
-      anomalyCount: anomalies.length,
+      anomalyCount: dashboardSummary?.anomaly_count ?? anomalies.length,
       categoryData,
       trendData,
       recent: transactions.slice(0, 5),
     };
-  }, [transactions]);
+  }, [transactions, dashboardSummary]);
 
   /* ── Loading state ── */
   if (loading) {
@@ -123,7 +168,11 @@ export default function Dashboard() {
     return (
       <EmptyState
         title="No transactions recorded yet"
-        message="Add your first expense to unlock AI-powered insights, anomaly detection, and spending forecasts."
+        message={
+          isOffline
+            ? "Add your first transaction to see your spending totals, categories, and recent activity."
+            : "Add your first expense to unlock AI-powered insights, anomaly detection, and spending forecasts."
+        }
         actionLabel="Add Your First Expense"
         onAction={() => navigate("/add")}
       />
@@ -131,8 +180,12 @@ export default function Dashboard() {
   }
 
   /* ── Forecast card badge ── */
-  const forecastBadge =
-    forecast && forecast.status === "OK"
+  const forecastBadge = forecastError
+    ? {
+        label: "Unavailable",
+        className: "bg-surface-secondary text-text-secondary",
+      }
+    : forecast && forecast.status === "OK"
       ? {
           label: "Experimental",
           className: "bg-status-warning/15 text-status-warning",
@@ -145,27 +198,31 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       {/* ── Metric Cards ── */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         <MetricCard
           title="Total Expenses"
           value={formatCurrency(metrics.totalExpenses)}
           icon={Wallet}
-          subtitle={`${totalCount} transaction${totalCount !== 1 ? "s" : ""} recorded`}
+          subtitle={`${dashboardSummary?.total_count ?? totalCount} transaction${(dashboardSummary?.total_count ?? totalCount) !== 1 ? "s" : ""} · ${formatCurrency(metrics.totalIncome)} income kept separate`}
         />
         <MetricCard
           title="This Month"
           value={formatCurrency(metrics.monthlyExpenses)}
           icon={CalendarRange}
-          subtitle="Current month spending"
+          subtitle={`Current month · ${formatCurrency(metrics.monthlyIncome)} income`}
         />
         <MetricCard
           title="Anomalies Flagged"
           value={String(metrics.anomalyCount)}
           icon={ShieldAlert}
           subtitle={
-            metrics.anomalyCount > 0
-              ? "Unusual spending detected"
-              : "Great spending discipline!"
+            isOffline
+              ? metrics.anomalyCount > 0
+                ? "Flagged by the on-device model"
+                : "No high-spending anomalies flagged"
+              : metrics.anomalyCount > 0
+                ? "Unusual spending detected"
+                : "Great spending discipline!"
           }
         />
         <MetricCard
@@ -178,13 +235,44 @@ export default function Dashboard() {
           icon={TrendingUp}
           badge={forecastBadge}
           subtitle={
-            forecast && forecast.status === "Insufficient Data"
+            forecastError
+              ? "Open ML Insights to retry the local forecast."
+              : forecast && forecast.status === "Insufficient Data"
               ? forecast.message
               : forecast && forecast.status === "OK"
                 ? `Based on ${forecast.days_of_history} days of history`
                 : null
           }
         />
+        {isOffline && (
+          <MetricCard
+            title="Seven-Day Forecast"
+            value={
+              cashflowForecast &&
+              (cashflowForecast.status === "ok" ||
+                cashflowForecast.status === "baseline_only") &&
+              cashflowForecast.predicted_expense_next_7_days != null
+                ? formatCurrency(cashflowForecast.predicted_expense_next_7_days)
+                : "—"
+            }
+            icon={TrendingUp}
+            badge={
+              cashflowForecastError
+                ? { label: "Unavailable", className: "bg-surface-secondary text-text-secondary" }
+                : cashflowForecast?.status === "ok"
+                  ? { label: "Experimental", className: "bg-status-warning/15 text-status-warning" }
+                  : { label: cashflowForecast?.status === "baseline_only" ? "Baseline" : "Awaiting Data", className: "bg-surface-secondary text-text-secondary" }
+            }
+            subtitle={
+              cashflowForecastError
+                ? "Open ML Insights to retry."
+                : cashflowForecast?.message ||
+                  (cashflowForecast?.history_days != null
+                    ? `Based on ${cashflowForecast.history_days} days of history`
+                    : "Waiting for local history")
+            }
+          />
+        )}
       </div>
 
       {/* ── Charts + Recent ── */}

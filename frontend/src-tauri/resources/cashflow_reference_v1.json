@@ -1,0 +1,4369 @@
+{
+  "format_version": 1,
+  "numerical_tolerance_rupees": 0.01,
+  "cases": [
+    {
+      "name": "no_history",
+      "forecast_date": null,
+      "transactions": [],
+      "expected": {
+        "user_id": "single_user",
+        "status": "no_data",
+        "message": "No transactions found for user 'single_user'.",
+        "forecast_date": null,
+        "prediction_period": null,
+        "predicted_expense_next_7_days": null,
+        "typical_range": null,
+        "recent_week_expense": null,
+        "difference_from_recent_week_pct": null,
+        "history_days": 0,
+        "model_used": null,
+        "month_to_date_expense": null,
+        "estimated_rest_of_month_expense": null,
+        "observations": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "five_days",
+      "forecast_date": "2026-01-05",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-02",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "insufficient_data",
+        "message": "Only 5 day(s) of history. At least 28 days are needed for a reliable personalised forecast, so no number is shown yet.",
+        "forecast_date": "2026-01-05",
+        "prediction_period": "06 Jan \u2013 12 Jan 2026",
+        "predicted_expense_next_7_days": null,
+        "typical_range": null,
+        "recent_week_expense": null,
+        "difference_from_recent_week_pct": null,
+        "history_days": 5,
+        "model_used": null,
+        "month_to_date_expense": null,
+        "estimated_rest_of_month_expense": null,
+        "observations": [],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice."
+        ]
+      }
+    },
+    {
+      "name": "baseline_14_days",
+      "forecast_date": "2026-01-14",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-02",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-07",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-08",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-09",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-10",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-11",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-12",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "baseline_only",
+        "message": "Only 14 days of history (reliable forecasts need 28+). This is just your average daily spending \u00d7 7, not a machine-learning forecast.",
+        "forecast_date": "2026-01-14",
+        "prediction_period": "15 Jan \u2013 21 Jan 2026",
+        "predicted_expense_next_7_days": 1330,
+        "typical_range": null,
+        "recent_week_expense": null,
+        "difference_from_recent_week_pct": null,
+        "history_days": 14,
+        "model_used": "simple average (low confidence)",
+        "month_to_date_expense": null,
+        "estimated_rest_of_month_expense": null,
+        "observations": [],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice."
+        ]
+      }
+    },
+    {
+      "name": "constant_28_days",
+      "forecast_date": "2026-01-28",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-02",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-07",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-08",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-09",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-10",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-11",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-12",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-18",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-19",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-20",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-21",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-22",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-27",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-28",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "ok",
+        "message": "Forecast based only on your own recent spending history.",
+        "forecast_date": "2026-01-28",
+        "prediction_period": "29 Jan \u2013 04 Feb 2026",
+        "predicted_expense_next_7_days": 2442,
+        "typical_range": [
+          1380,
+          4414
+        ],
+        "recent_week_expense": 3500,
+        "difference_from_recent_week_pct": -30.2,
+        "history_days": 28,
+        "model_used": "Linear Regression",
+        "month_to_date_expense": 14000,
+        "estimated_rest_of_month_expense": 1047,
+        "observations": [],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice.",
+          "Limited history (28 days): the forecast is less reliable than for users with 3+ months of data."
+        ]
+      }
+    },
+    {
+      "name": "normal_35_days",
+      "forecast_date": "2026-02-04",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-02",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-07",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-08",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-09",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-10",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-11",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-12",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-18",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-19",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-20",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-21",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-22",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-27",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-28",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-29",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-30",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-02",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "ok",
+        "message": "Forecast based only on your own recent spending history.",
+        "forecast_date": "2026-02-04",
+        "prediction_period": "05 Feb \u2013 11 Feb 2026",
+        "predicted_expense_next_7_days": 1225,
+        "typical_range": [
+          162,
+          3196
+        ],
+        "recent_week_expense": 1330,
+        "difference_from_recent_week_pct": -7.9,
+        "history_days": 35,
+        "model_used": "Linear Regression",
+        "month_to_date_expense": 940,
+        "estimated_rest_of_month_expense": 4200,
+        "observations": [],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice.",
+          "Limited history (35 days): the forecast is less reliable than for users with 3+ months of data."
+        ]
+      }
+    },
+    {
+      "name": "rising_60_days",
+      "forecast_date": "2026-03-01",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-02",
+          "name": "Reference expense",
+          "amount": 108.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Reference expense",
+          "amount": 116.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 124.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Reference expense",
+          "amount": 132.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Reference expense",
+          "amount": 140.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-07",
+          "name": "Reference expense",
+          "amount": 148.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-08",
+          "name": "Reference expense",
+          "amount": 156.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-09",
+          "name": "Reference expense",
+          "amount": 164.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-10",
+          "name": "Reference expense",
+          "amount": 172.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-11",
+          "name": "Reference expense",
+          "amount": 180.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-12",
+          "name": "Reference expense",
+          "amount": 188.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Reference expense",
+          "amount": 196.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Reference expense",
+          "amount": 204.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Reference expense",
+          "amount": 212.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Reference expense",
+          "amount": 228.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-18",
+          "name": "Reference expense",
+          "amount": 236.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-19",
+          "name": "Reference expense",
+          "amount": 244.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-20",
+          "name": "Reference expense",
+          "amount": 252.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-21",
+          "name": "Reference expense",
+          "amount": 260.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-22",
+          "name": "Reference expense",
+          "amount": 268.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Reference expense",
+          "amount": 276.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Reference expense",
+          "amount": 284.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Reference expense",
+          "amount": 292.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-27",
+          "name": "Reference expense",
+          "amount": 308.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-28",
+          "name": "Reference expense",
+          "amount": 316.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-29",
+          "name": "Reference expense",
+          "amount": 324.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-30",
+          "name": "Reference expense",
+          "amount": 332.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Reference expense",
+          "amount": 340.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Reference expense",
+          "amount": 348.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-02",
+          "name": "Reference expense",
+          "amount": 356.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Reference expense",
+          "amount": 364.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Reference expense",
+          "amount": 372.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-05",
+          "name": "Reference expense",
+          "amount": 380.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-06",
+          "name": "Reference expense",
+          "amount": 388.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-07",
+          "name": "Reference expense",
+          "amount": 396.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-08",
+          "name": "Reference expense",
+          "amount": 404.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-09",
+          "name": "Reference expense",
+          "amount": 412.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-10",
+          "name": "Reference expense",
+          "amount": 420.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-11",
+          "name": "Reference expense",
+          "amount": 428.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Reference expense",
+          "amount": 436.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-13",
+          "name": "Reference expense",
+          "amount": 444.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-14",
+          "name": "Reference expense",
+          "amount": 452.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Reference expense",
+          "amount": 460.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-16",
+          "name": "Reference expense",
+          "amount": 468.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-17",
+          "name": "Reference expense",
+          "amount": 476.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-18",
+          "name": "Reference expense",
+          "amount": 484.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Reference expense",
+          "amount": 492.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-20",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-21",
+          "name": "Reference expense",
+          "amount": 508.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-22",
+          "name": "Reference expense",
+          "amount": 516.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-23",
+          "name": "Reference expense",
+          "amount": 524.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-24",
+          "name": "Reference expense",
+          "amount": 532.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-25",
+          "name": "Reference expense",
+          "amount": 540.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-26",
+          "name": "Reference expense",
+          "amount": 548.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-27",
+          "name": "Reference expense",
+          "amount": 556.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-28",
+          "name": "Reference expense",
+          "amount": 564.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-01",
+          "name": "Reference expense",
+          "amount": 572.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "ok",
+        "message": "Forecast based only on your own recent spending history.",
+        "forecast_date": "2026-03-01",
+        "prediction_period": "02 Mar \u2013 08 Mar 2026",
+        "predicted_expense_next_7_days": 2306,
+        "typical_range": [
+          1243,
+          4277
+        ],
+        "recent_week_expense": 3836,
+        "difference_from_recent_week_pct": -39.9,
+        "history_days": 60,
+        "model_used": "Linear Regression",
+        "month_to_date_expense": 572,
+        "estimated_rest_of_month_expense": 9882,
+        "observations": [
+          "Your recent 14-day average spending (\u20b9520/day) is above your 28-day average (\u20b9464/day)."
+        ],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice.",
+          "Limited history (60 days): the forecast is less reliable than for users with 3+ months of data."
+        ]
+      }
+    },
+    {
+      "name": "decreasing_60_days",
+      "forecast_date": "2026-03-01",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 700.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-02",
+          "name": "Reference expense",
+          "amount": 695.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Reference expense",
+          "amount": 690.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 685.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Reference expense",
+          "amount": 680.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Reference expense",
+          "amount": 675.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-07",
+          "name": "Reference expense",
+          "amount": 670.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-08",
+          "name": "Reference expense",
+          "amount": 665.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-09",
+          "name": "Reference expense",
+          "amount": 660.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-10",
+          "name": "Reference expense",
+          "amount": 655.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-11",
+          "name": "Reference expense",
+          "amount": 650.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-12",
+          "name": "Reference expense",
+          "amount": 645.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Reference expense",
+          "amount": 640.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Reference expense",
+          "amount": 635.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Reference expense",
+          "amount": 630.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Reference expense",
+          "amount": 625.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Reference expense",
+          "amount": 620.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-18",
+          "name": "Reference expense",
+          "amount": 615.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-19",
+          "name": "Reference expense",
+          "amount": 610.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-20",
+          "name": "Reference expense",
+          "amount": 605.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-21",
+          "name": "Reference expense",
+          "amount": 600.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-22",
+          "name": "Reference expense",
+          "amount": 595.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Reference expense",
+          "amount": 590.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Reference expense",
+          "amount": 585.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Reference expense",
+          "amount": 580.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Reference expense",
+          "amount": 575.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-27",
+          "name": "Reference expense",
+          "amount": 570.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-28",
+          "name": "Reference expense",
+          "amount": 565.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-29",
+          "name": "Reference expense",
+          "amount": 560.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-30",
+          "name": "Reference expense",
+          "amount": 555.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Reference expense",
+          "amount": 550.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Reference expense",
+          "amount": 545.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-02",
+          "name": "Reference expense",
+          "amount": 540.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Reference expense",
+          "amount": 535.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Reference expense",
+          "amount": 530.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-05",
+          "name": "Reference expense",
+          "amount": 525.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-06",
+          "name": "Reference expense",
+          "amount": 520.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-07",
+          "name": "Reference expense",
+          "amount": 515.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-08",
+          "name": "Reference expense",
+          "amount": 510.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-09",
+          "name": "Reference expense",
+          "amount": 505.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-10",
+          "name": "Reference expense",
+          "amount": 500.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-11",
+          "name": "Reference expense",
+          "amount": 495.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Reference expense",
+          "amount": 490.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-13",
+          "name": "Reference expense",
+          "amount": 485.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-14",
+          "name": "Reference expense",
+          "amount": 480.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Reference expense",
+          "amount": 475.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-16",
+          "name": "Reference expense",
+          "amount": 470.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-17",
+          "name": "Reference expense",
+          "amount": 465.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-18",
+          "name": "Reference expense",
+          "amount": 460.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Reference expense",
+          "amount": 455.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-20",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-21",
+          "name": "Reference expense",
+          "amount": 445.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-22",
+          "name": "Reference expense",
+          "amount": 440.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-23",
+          "name": "Reference expense",
+          "amount": 435.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-24",
+          "name": "Reference expense",
+          "amount": 430.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-25",
+          "name": "Reference expense",
+          "amount": 425.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-26",
+          "name": "Reference expense",
+          "amount": 420.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-27",
+          "name": "Reference expense",
+          "amount": 415.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-28",
+          "name": "Reference expense",
+          "amount": 410.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-01",
+          "name": "Reference expense",
+          "amount": 405.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "ok",
+        "message": "Forecast based only on your own recent spending history.",
+        "forecast_date": "2026-03-01",
+        "prediction_period": "02 Mar \u2013 08 Mar 2026",
+        "predicted_expense_next_7_days": 2815,
+        "typical_range": [
+          1752,
+          4786
+        ],
+        "recent_week_expense": 2940,
+        "difference_from_recent_week_pct": -4.3,
+        "history_days": 60,
+        "model_used": "Linear Regression",
+        "month_to_date_expense": 405,
+        "estimated_rest_of_month_expense": 12063,
+        "observations": [],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice.",
+          "Limited history (60 days): the forecast is less reliable than for users with 3+ months of data."
+        ]
+      }
+    },
+    {
+      "name": "sparse_45_days",
+      "forecast_date": "2026-02-14",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-07",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-10",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-19",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-22",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-28",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-06",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-09",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "ok",
+        "message": "Forecast based only on your own recent spending history.",
+        "forecast_date": "2026-02-14",
+        "prediction_period": "15 Feb \u2013 21 Feb 2026",
+        "predicted_expense_next_7_days": 815,
+        "typical_range": [
+          0,
+          2786
+        ],
+        "recent_week_expense": 320,
+        "difference_from_recent_week_pct": 154.7,
+        "history_days": 45,
+        "model_used": "Linear Regression",
+        "month_to_date_expense": 700,
+        "estimated_rest_of_month_expense": 1630,
+        "observations": [],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice.",
+          "Limited history (45 days): the forecast is less reliable than for users with 3+ months of data."
+        ]
+      }
+    },
+    {
+      "name": "high_spending_45_days",
+      "forecast_date": "2026-02-14",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-02",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Reference expense",
+          "amount": 1000.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-07",
+          "name": "Reference expense",
+          "amount": 1000.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-08",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-09",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-10",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-11",
+          "name": "Reference expense",
+          "amount": 15000.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-12",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Reference expense",
+          "amount": 1000.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-18",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-19",
+          "name": "Reference expense",
+          "amount": 1000.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-20",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-21",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-22",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Reference expense",
+          "amount": 1000.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-27",
+          "name": "Reference expense",
+          "amount": 1000.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-28",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-29",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-30",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Reference expense",
+          "amount": 15000.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-02",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Reference expense",
+          "amount": 1000.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-05",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-06",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-07",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-08",
+          "name": "Reference expense",
+          "amount": 1000.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-09",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-10",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-11",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Reference expense",
+          "amount": 1000.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-13",
+          "name": "Reference expense",
+          "amount": 1100.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-14",
+          "name": "Reference expense",
+          "amount": 800.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "ok",
+        "message": "Forecast based only on your own recent spending history.",
+        "forecast_date": "2026-02-14",
+        "prediction_period": "15 Feb \u2013 21 Feb 2026",
+        "predicted_expense_next_7_days": 5160,
+        "typical_range": [
+          4097,
+          7131
+        ],
+        "recent_week_expense": 6700,
+        "difference_from_recent_week_pct": -23.0,
+        "history_days": 45,
+        "model_used": "Linear Regression",
+        "month_to_date_expense": 13300,
+        "estimated_rest_of_month_expense": 10320,
+        "observations": [
+          "Your recent 14-day average spending (\u20b9950/day) is below your 28-day average (\u20b91,450/day)."
+        ],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice.",
+          "Limited history (45 days): the forecast is less reliable than for users with 3+ months of data."
+        ]
+      }
+    },
+    {
+      "name": "zero_spending_35_days",
+      "forecast_date": "2026-02-04",
+      "transactions": [],
+      "expected": {
+        "user_id": "single_user",
+        "status": "no_data",
+        "message": "No transactions found for user 'single_user'.",
+        "forecast_date": null,
+        "prediction_period": null,
+        "predicted_expense_next_7_days": null,
+        "typical_range": null,
+        "recent_week_expense": null,
+        "difference_from_recent_week_pct": null,
+        "history_days": 0,
+        "model_used": null,
+        "month_to_date_expense": null,
+        "estimated_rest_of_month_expense": null,
+        "observations": [],
+        "warnings": []
+      }
+    },
+    {
+      "name": "limited_history_89_days",
+      "forecast_date": "2026-03-30",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-02",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-07",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-08",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-09",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-10",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-11",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-12",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-17",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-18",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-19",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-20",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-21",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-22",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-27",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-28",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-29",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-30",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-01",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-02",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-05",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-06",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-07",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-08",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-09",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-10",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-11",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-13",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-14",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-16",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-17",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-18",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-20",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-21",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-22",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-23",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-24",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-25",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-26",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-27",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-28",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-01",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-02",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-03",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-05",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-06",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-07",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-08",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-09",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-10",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-11",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-12",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-13",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-14",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-15",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-16",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-18",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-22",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-23",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-24",
+          "name": "Reference expense",
+          "amount": 250.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-25",
+          "name": "Reference expense",
+          "amount": 280.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Reference expense",
+          "amount": 100.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-27",
+          "name": "Reference expense",
+          "amount": 130.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-28",
+          "name": "Reference expense",
+          "amount": 160.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-29",
+          "name": "Reference expense",
+          "amount": 190.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-30",
+          "name": "Reference expense",
+          "amount": 220.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "ok",
+        "message": "Forecast based only on your own recent spending history.",
+        "forecast_date": "2026-03-30",
+        "prediction_period": "31 Mar \u2013 06 Apr 2026",
+        "predicted_expense_next_7_days": 1058,
+        "typical_range": [
+          0,
+          3029
+        ],
+        "recent_week_expense": 1330,
+        "difference_from_recent_week_pct": -20.5,
+        "history_days": 89,
+        "model_used": "Linear Regression",
+        "month_to_date_expense": 5730,
+        "estimated_rest_of_month_expense": 151,
+        "observations": [],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice.",
+          "Limited history (89 days): the forecast is less reliable than for users with 3+ months of data."
+        ]
+      }
+    },
+    {
+      "name": "long_history_120_days",
+      "forecast_date": "2026-04-30",
+      "transactions": [
+        {
+          "date": "2026-01-01",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-03",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-04",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-05",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-06",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-08",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-09",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-10",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-11",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-13",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-14",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-15",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-16",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-18",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-19",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-20",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-21",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-23",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-24",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-25",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-26",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-28",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-29",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-30",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-31",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-02",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-03",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-04",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-05",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-07",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-08",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-09",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-10",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-12",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-13",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-14",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-15",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-17",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-18",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-19",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-20",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-22",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-23",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-24",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-25",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-27",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-02-28",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-01",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-02",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-04",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-05",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-06",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-07",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-09",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-10",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-11",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-12",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-14",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-15",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-16",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-17",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-19",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-20",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-21",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-22",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-24",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-25",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-26",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-27",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-29",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-30",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-03-31",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-01",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-03",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-04",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-05",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-06",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-08",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-09",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-10",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-11",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-13",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-14",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-15",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-16",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-18",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-19",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-20",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Education",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-21",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-23",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-24",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Transport",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-25",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Shopping",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-26",
+          "name": "Reference expense",
+          "amount": 300.0,
+          "category": "Entertainment",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-28",
+          "name": "Reference expense",
+          "amount": 900.0,
+          "category": "Healthcare",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-29",
+          "name": "Reference expense",
+          "amount": 450.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-04-30",
+          "name": "Reference expense",
+          "amount": 120.0,
+          "category": "Food",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        },
+        {
+          "date": "2026-01-21",
+          "name": "Credit Card Bill Payment",
+          "amount": 5000.0,
+          "category": "Bills",
+          "account": "Savings",
+          "type": "expense",
+          "note": null
+        }
+      ],
+      "expected": {
+        "user_id": "single_user",
+        "status": "ok",
+        "message": "Forecast based only on your own recent spending history.",
+        "forecast_date": "2026-04-30",
+        "prediction_period": "01 May \u2013 07 May 2026",
+        "predicted_expense_next_7_days": 2143,
+        "typical_range": [
+          1081,
+          4115
+        ],
+        "recent_week_expense": 2340,
+        "difference_from_recent_week_pct": -8.4,
+        "history_days": 120,
+        "model_used": "Linear Regression",
+        "month_to_date_expense": 10620,
+        "estimated_rest_of_month_expense": 0,
+        "observations": [
+          "Healthcare spending in the last 7 days (\u20b9900) is higher than your own average for the 3 weeks before (\u20b9250 per week)."
+        ],
+        "warnings": [
+          "The model was trained on SYNTHETIC data: treat this as a demonstration, not as advice."
+        ]
+      }
+    }
+  ]
+}

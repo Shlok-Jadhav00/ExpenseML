@@ -16,8 +16,8 @@
   --color-focus-ring: #10B981;
 
   /* ── Typography ── */
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-sans: "Plus Jakarta Sans", Roboto, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
 
   /* ── Border Radii ── */
   --radius-card: 14px;

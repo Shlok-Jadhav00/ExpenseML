@@ -1,12 +1,21 @@
 import { useNavigate } from "react-router-dom";
 import { Menu, Plus } from "lucide-react";
 import { getGreeting, getTodayFormatted } from "../../lib/formatters";
+import { isAndroidOfflineRuntime } from "../../lib/runtime";
 
 export default function TopBar({ onMenuToggle }) {
   const navigate = useNavigate();
+  const isOffline = isAndroidOfflineRuntime();
 
   return (
-    <header className="sticky top-0 z-20 flex items-center justify-between h-16 px-4 md:px-6 bg-surface/80 backdrop-blur-md border-b border-border-subtle">
+    <header
+      style={
+        isOffline
+          ? { paddingTop: "max(env(safe-area-inset-top, 0px), 36px)" }
+          : undefined
+      }
+      className="sticky top-0 z-20 flex items-center justify-between min-h-16 px-4 py-3 md:px-6 bg-surface/90 backdrop-blur-md border-b border-border-subtle"
+    >
       {/* Left: mobile menu + greeting */}
       <div className="flex items-center gap-3">
         <button
